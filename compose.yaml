@@ -1,6 +1,6 @@
 services:
   gateway:
-    image: nginx:stable
+    image: nginx:1.28-alpine
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"

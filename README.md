@@ -37,7 +37,7 @@ La base de données utilise un volume Docker nommé `db_data` pour assurer la pe
 Cloner le dépôt :
 
 ```bash
-git clone <URL_DU_DEPOT>
+git clone https://github.com/Code0505/docker-campus-groupe1
 cd docker-campus-groupe1
 ```
 

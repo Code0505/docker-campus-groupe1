@@ -1,0 +1,73 @@
+services:
+  gateway:
+    image: nginx:stable
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      web-a:
+        condition: service_started
+      web-b:
+        condition: service_started
+      adminer:
+        condition: service_started
+    networks:
+      - web_net
+      - admin_net
+
+  web-a:
+    build: ./portail
+    image: portail-campus:1.0
+    restart: unless-stopped
+    networks:
+      - web_net
+
+  web-b:
+    image: portail-campus:1.0
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      - web-a
+    networks:
+      - web_net
+
+  adminer:
+    image: adminer:latest
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - admin_net
+      - data_net
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:?variable manquante}
+      MARIADB_USER: ${MARIADB_USER:?variable manquante}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?variable manquante}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?variable manquante}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - data_net
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  web_net:
+  admin_net:
+  data_net:
+
+volumes:
+  db_data:

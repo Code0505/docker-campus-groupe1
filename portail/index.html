@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portail du campus</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f5f9;
+      color: #1c2733;
+    }
+    header {
+      background: #12355b;
+      color: #ffffff;
+      padding: 32px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.85; }
+    main { max-width: 860px; margin: 28px auto; padding: 0 16px; }
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .card h2 { margin-top: 0; color: #12355b; }
+    .server {
+      display: inline-block;
+      background: #e6f4ea;
+      color: #1e6b34;
+      border: 1px solid #1e6b34;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: monospace;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    footer { text-align: center; font-size: 0.85rem; color: #5b6770; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portail du campus</h1>
+    <p>Projet Docker Campus – INGE4 SRT</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Présentation</h2>
+      <p>
+        Ce portail est le point d’entrée du campus. Il est déployé avec Docker Compose
+        derrière un reverse proxy Nginx qui répartit les requêtes entre deux serveurs web
+        identiques. Si l’un des deux s’arrête, le portail reste accessible.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Groupe de travail</h2>
+      <p><strong>Groupe 1</strong> – INGE4 SRT, Virtualisation, conteneurs et Cloud Computing.</p>
+    </section>
+
+    <section class="card">
+      <h2>Serveur qui répond</h2>
+      <p>Cette page a été servie par le conteneur :</p>
+      <p><span class="server"><!--#echo var="hostname" --></span></p>
+      <p>Rechargez la page plusieurs fois : le nom peut alterner entre web-a et web-b.</p>
+    </section>
+  </main>
+
+  <footer>Portail du campus – Groupe 1</footer>
+</body>
+</html>
